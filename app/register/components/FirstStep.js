@@ -14,6 +14,7 @@ export const FirstStep = ({ handleOnChange }) => {
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium text-slate-700">Firstname</p>
               <input
+                name="firstName"
                 onChange={handleOnChange}
                 type="text"
                 placeholder="Bat"
@@ -24,6 +25,7 @@ export const FirstStep = ({ handleOnChange }) => {
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium text-slate-700">Lastname</p>
               <input
+                name="lastName"
                 onChange={handleOnChange}
                 type="text"
                 placeholder="Dorj"
@@ -35,6 +37,7 @@ export const FirstStep = ({ handleOnChange }) => {
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-slate-700">Email</p>
             <input
+              name="email"
               onChange={handleOnChange}
               type="email"
               placeholder="bat.gmail.com"
@@ -45,6 +48,7 @@ export const FirstStep = ({ handleOnChange }) => {
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-slate-700">Phone</p>
             <input
+              name="phone"
               onChange={handleOnChange}
               type="text"
               placeholder="99112233"

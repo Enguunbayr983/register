@@ -1,4 +1,4 @@
-export const SecondStep = ({ handleOnChange, editInfo }) => {
+export const SecondStep = ({ handleOnChange, editInfo, errors, personalInfo }) => {
   return (
     <div className="w-full min-h-full flex justify-center items-center p-4">
       <div className="w-full max-w-md flex flex-col gap-5 rounded-2xl bg-slate-100 p-6 sm:p-8">
@@ -15,22 +15,26 @@ export const SecondStep = ({ handleOnChange, editInfo }) => {
               <p className="text-sm font-medium text-slate-700">Age</p>
               <input
                 onChange={handleOnChange}
+                value={personalInfo.age}
                 name="age"
                 type="text"
                 placeholder="19"
                 className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm outline-none"
               />
+                {errors.age && <h1 className="text-red-500">{errors.age}</h1>}
             </div>
 
             <div className="flex flex-col gap-2">
               <p className="text-sm font-medium text-slate-700">City</p>
               <input
                 onChange={handleOnChange}
+                value={personalInfo.city}
                 name="city"
                 type="text"
                 placeholder="Ulaanbaatar"
                 className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm outline-none"
               />
+                {errors.city && <h1 className="text-red-500">{errors.city}</h1>}
             </div>
           </div>
 

@@ -11,7 +11,7 @@ export const ThirdStep = ({ tourInfo, editInfo, goToStep }) => {
   return (
     <div className="w-full min-h-full flex justify-center items-center p-4">
       <div className="w-full max-w-md flex flex-col gap-5 rounded-2xl bg-slate-100 p-6 sm:p-8">
-        {/* Step Bar */}
+
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
           <div>
             <div className="w-full h-[5px] bg-sky-500 rounded-full mb-1"></div>
@@ -27,7 +27,7 @@ export const ThirdStep = ({ tourInfo, editInfo, goToStep }) => {
           </div>
         </div>
 
-        {/* Summary Cards */}
+
         <div className="flex flex-col gap-2">
           <div className="flex justify-between items-start border border-gray-300 bg-white rounded-md p-3 text-sm">
             <div className="flex flex-col gap-1">

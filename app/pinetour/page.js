@@ -12,15 +12,30 @@ export default function Home() {
     date: "",
     fullName: "",
     phone: "",
-    persons: 1,
+    persons: 0
   };
+
+  
 
   const [step, setStep] = useState(1);
   const [tourInfo, setTourInfo] = useState(INITIAL_INFO);
+  const [errors, setErrors] = useState({});
+
+  const validate = (step , tourInfo) => {
+    const error = {};
+    if(step === 2){
+      if(!tourInfo.fullName.trim()) error.fullName = "Write your name correctly."
+      if(tourInfo.phone.length !== 8) error.phone = "Write your phone correctly."
+      if(Number(tourInfo.persons) <= 0) error.persons = "How many of you are there??"
+    }
+    return error;
+  }
 
   const handleOnChange = (event) => {
     const { value, name } = event.target;
     const newInfo = { ...tourInfo, [name]: value };
+
+     setErrors({...errors, [name]: ""});
     setTourInfo(newInfo);
   };
 
@@ -40,8 +55,16 @@ export default function Home() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+const newErrors = validate(step, tourInfo)
+  setErrors(newErrors)
+  if (Object.keys(newErrors).length > 0) return;
+
     setStep((prev) => prev + 1);
   };
+
+  
+
 
   return (
     <main className="mx-auto max-w-md px-4 py-8">
@@ -59,6 +82,7 @@ export default function Home() {
             tourInfo={tourInfo}
             handleOnChange={handleOnChange}
             editInfo={editInfo}
+            errors={errors}
           />
         )}
         {step === 3 && (

@@ -13,7 +13,7 @@ export const FirstStep = ({ tourInfo, handleOnChange }) => {
   return (
     <div className="w-full min-h-full flex justify-center items-center p-4">
       <div className="w-full max-w-md flex flex-col gap-5 rounded-2xl bg-slate-100 p-6 sm:p-8">
-        {/* Step Bar */}
+    
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
           <div>
             <div className="w-full h-[5px] bg-sky-500 rounded-full mb-1"></div>
@@ -29,7 +29,7 @@ export const FirstStep = ({ tourInfo, handleOnChange }) => {
           </div>
         </div>
 
-        {/* Tour Radio Cards */}
+  
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium text-slate-700">Аялал</p>
           <div className="flex flex-col gap-3">
@@ -64,7 +64,7 @@ export const FirstStep = ({ tourInfo, handleOnChange }) => {
           </div>
         </div>
 
-        {/* Date Input */}
+  
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium text-slate-700">Явах өдөр</p>
           <input

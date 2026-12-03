@@ -18,21 +18,26 @@ export default function Home() {
   };
   const [errors, setErrors] = useState({});
 
-  const validate = (step , personalInfo) => {
+  const validate = (step, personalInfo) => {
     const error = {};
-    if(step === 1){
-      if(!personalInfo.firstName.trim()) error.firstName = "Write your firstname correctly."
-      if(!personalInfo.lastName.trim()) error.lastName = "Write your lastname correctly."
-     if(!personalInfo.email.includes("@")) error.email = "Write your mail correctly."
-      if(Number(personalInfo.phone.length !== 8)) error.phone = "Write your number corrrectly??"
+    if (step === 1) {
+      if (!personalInfo.firstName.trim())
+        error.firstName = "Write your firstname correctly.";
+      if (!personalInfo.lastName.trim())
+        error.lastName = "Write your lastname correctly.";
+      if (!personalInfo.email.includes("@"))
+        error.email = "Write your mail correctly.";
+      if (Number(personalInfo.phone.length !== 8))
+        error.phone = "Write your number corrrectly??";
     }
-   
-    if(step === 2){
-       if(!personalInfo.age) error.age = "Write your age with numbers."
-      if(!personalInfo.city.trim()) error.city = "Write your lastname correctly."
+
+    if (step === 2) {
+      if (!personalInfo.age) error.age = "Write your age with numbers.";
+      if (!personalInfo.city.trim())
+        error.city = "Write your lastname correctly.";
     }
-     return error;
-  }
+    return error;
+  };
 
   const [step, setStep] = useState(1);
   const [personalInfo, setPersonalInfo] = useState(INITIAL_INFO);
@@ -42,7 +47,7 @@ export default function Home() {
     const newInfo = { ...personalInfo, [name]: value };
     setPersonalInfo(newInfo);
 
-    setErrors({...errors, [name]: ""});
+    setErrors({ ...errors, [name]: "" });
     console.log(name, value);
   };
 
@@ -59,25 +64,28 @@ export default function Home() {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-
-
-    const newErrors = validate(step, personalInfo)
-  setErrors(newErrors)
-  if (Object.keys(newErrors).length > 0) return;
+    const newErrors = validate(step, personalInfo);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
 
     setStep((prev) => prev + 1);
   };
-  
 
   return (
     <main className="mx-auto max-w-md px-4 py-8">
       <h1 className="text-2xl font-bold">🎄Register Pinecone</h1>
       <p className="mt-1 text-sm text-slate-500">3 Step . 2 Minute</p>
       <form onSubmit={handleSubmit}>
-        {step === 1 && <FirstStep handleOnChange={handleOnChange}  errors={errors}/>}
+        {step === 1 && (
+          <FirstStep handleOnChange={handleOnChange} errors={errors} />
+        )}
         {step === 2 && (
-          <SecondStep handleOnChange={handleOnChange} editInfo={editInfo}  personalInfo={personalInfo}
-    errors={errors} />
+          <SecondStep
+            handleOnChange={handleOnChange}
+            editInfo={editInfo}
+            personalInfo={personalInfo}
+            errors={errors}
+          />
         )}
         {step === 3 && (
           <ThirdStep personalInfo={personalInfo} editInfo={editInfo} />
